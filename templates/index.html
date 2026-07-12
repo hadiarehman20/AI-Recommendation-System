@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Recommendation System</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AI Job Recommendation System</h1>
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="skills"
+            placeholder="Python,AWS,Docker"
+            required>
+
+        <button type="submit">
+            Recommend Jobs
+        </button>
+
+    </form>
+
+    {% if recommendations %}
+
+    <h2>Top Recommendations</h2>
+
+    <ol>
+
+        {% for job in recommendations %}
+
+        <li>
+            {{ job["Job Role"] }}
+            ({{ (job["Similarity Score"]*100)|round(2) }}%)
+        </li>
+
+        {% endfor %}
+
+    </ol>
+
+    {% endif %}
+
+</div>
+<hr>
+<p>Developed by Hadia Rehman</p>
+</body>
+</html>
